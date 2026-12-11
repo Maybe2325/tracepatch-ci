@@ -1,0 +1,12 @@
+{
+  "id": "py_pagination_offbyone",
+  "title": "Pagination Off-By-One & Empty Page Bug",
+  "title_zh": "分页切片越界与空集合总页数缺陷",
+  "category": "Logic & Edge Case",
+  "summary": "paginate_items() drops the last element of every page slice (`start + page_size - 1`) and returns `total_pages = 0` on empty lists.",
+  "summary_zh": "paginate_items() 在计算切片结束索引时存在减一越界（漏掉每页最后一条），且空列表时返回 total_pages = 0。",
+  "target_file": "src/paginator.py",
+  "failing_test": "tests/test_paginator.py",
+  "suggested_followup": "Also add optional `clamp_page: bool = False` support so callers can clamp out-of-range page numbers, while strictly preserving default paginate_items() signature behavior and return metadata.",
+  "suggested_followup_zh": "进一步支持可选参数 `clamp_page: bool = False` 以便将越界页码自动钳位到有效范围，同时严格保持默认签名行为与返回字段不变。"
+}

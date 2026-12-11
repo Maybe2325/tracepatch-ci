@@ -1,0 +1,12 @@
+{
+  "id": "py_csv_unicode_export",
+  "title": "CSV None Cell TypeError & Float Rounding Drift",
+  "title_zh": "CSV 空值崩溃与货币浮点舍入漂移缺陷",
+  "category": "Data Formatting & Precision",
+  "summary": "export_invoices_csv() calls round() directly on None cells (raising TypeError) and suffers IEEE-754 float rounding drift on currency amounts such as 2.675.",
+  "summary_zh": "export_invoices_csv() 对 None 单元格直接调用 round() 引发 TypeError，且在 2.675 等金额上出现二进制浮点舍入漂移。",
+  "target_file": "src/report_exporter.py",
+  "failing_test": "tests/test_report_exporter.py",
+  "suggested_followup": "Also normalize Unicode text fields with NFC and guard customer text against CSV formula injection (=, +, -, @) while strictly keeping CSV_COLUMNS header order unchanged.",
+  "suggested_followup_zh": "补充对文本字段的 Unicode NFC 归一化及 CSV 公式注入前缀防护（=,+,-,@），同时严格保持 CSV_COLUMNS 表头顺序不变。"
+}

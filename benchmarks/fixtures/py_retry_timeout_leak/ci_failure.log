@@ -1,0 +1,312 @@
+2026-12-10T14:22:01.1048291Z ##[group]Operating System
+2026-12-10T14:22:01.1048291Z Ubuntu 24.04.2 LTS (x86_64) container=docker
+2026-12-10T14:22:01.1048291Z Runner Image: ubuntu-24.04 | Current runner version: '2.321.0'
+2026-12-10T14:22:01.1048291Z ##[endgroup]
+2026-12-10T14:22:02.1048291Z ##[group]Run actions/checkout@v4
+2026-12-10T14:22:02.1048291Z Syncing repository: acme-org/py_retry_timeout_leak
+2026-12-10T14:22:02.1048291Z Committer: ci-bot@acme-internal.example
+2026-12-10T14:22:02.1048291Z [36;1mgit -c protocol.version=2 fetch --no-tags --prune --depth=1 origin +refs/heads/main:refs/remotes/origin/main[0m
+2026-12-10T14:22:03.1048291Z From https://github.com/acme-org/py_retry_timeout_leak
+2026-12-10T14:22:03.1048291Z  * [new ref]         main -> origin/main
+2026-12-10T14:22:03.1048291Z ##[endgroup]
+2026-12-10T14:22:04.1048291Z ##[group]Configure CI runtime & telemetry headers
+2026-12-10T14:22:04.1048291Z Exporting build environment variables for container /github/workspace
+2026-12-10T14:22:04.1048291Z Authorization: Bearer sk-ci-dummysecret123456
+2026-12-10T14:22:04.1048291Z SENTRY_DSN=https://dummykey123456@o12345.ingest.sentry.io/67890
+2026-12-10T14:22:04.1048291Z ##[endgroup]
+2026-12-10T14:22:05.1048291Z ##[group]Install Python dependencies
+2026-12-10T14:22:05.1048291Z [36;1mpip install --no-cache-dir -r requirements-dev.txt[0m
+2026-12-10T14:22:06.1100000Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:06.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pytest-9.2.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:06.3300000Z   Using cached pluggy-1.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:06.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:07.1100000Z Collecting iniconfig==2.0.1 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:07.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/iniconfig-2.0.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:07.3300000Z   Using cached packaging-25.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:07.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:08.1100000Z Collecting pydantic==2.11.3 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:08.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pydantic-2.11.3-py3-none-any.whl (412 kB)
+2026-12-10T14:22:08.3300000Z   Using cached pydantic-core-2.33.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:08.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:09.1100000Z Collecting httpx==0.28.1 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:09.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/httpx-0.28.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:09.3300000Z   Using cached httpcore-1.0.8-py3-none-any.whl (94 kB)
+2026-12-10T14:22:09.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:10.1100000Z Collecting anyio==4.16.0 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:10.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/anyio-4.16.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:10.3300000Z   Using cached sniffio-1.0.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:10.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:11.1100000Z Collecting typing-extensions==4.13.2 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:11.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/typing_extensions-4.13.2-py3-none-any.whl (412 kB)
+2026-12-10T14:22:11.3300000Z   Using cached annotated-types-0.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:11.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:12.1100000Z Collecting certifi==2026.2.20 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:12.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/certifi-2026.2.20-py3-none-any.whl (412 kB)
+2026-12-10T14:22:12.3300000Z   Using cached idna-3.10-py3-none-any.whl (94 kB)
+2026-12-10T14:22:12.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:13.1100000Z Collecting urllib3==2.3.0 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:13.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/urllib3-2.3.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:13.3300000Z   Using cached charset-normalizer-3.4.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:13.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:14.1100000Z Collecting rich==14.0.0 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:14.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/rich-14.0.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:14.3300000Z   Using cached markdown-it-py-3.0.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:14.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:15.1100000Z Collecting ruff==0.11.4 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:15.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/ruff-0.11.4-py3-none-any.whl (412 kB)
+2026-12-10T14:22:15.3300000Z   Using cached mypy-1.15.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:15.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:16.1100000Z Collecting coverage==7.8.0 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:16.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/coverage-7.8.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:16.3300000Z   Using cached pytest-cov-6.1.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:16.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:17.1100000Z Collecting click==8.1.8 (from -r requirements-dev.txt (line 1))
+2026-12-10T14:22:17.2200000Z   Downloading https://files.pythonhosted.org/packages/a1/b2/click-8.1.8-py3-none-any.whl (412 kB)
+2026-12-10T14:22:17.3300000Z   Using cached python-dotenv-1.1.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:17.4400000Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:18.1100137Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:18.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pytest-9.2.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:18.3300317Z   Using cached pluggy-1.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:18.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:19.1100137Z Collecting iniconfig==2.0.1 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:19.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/iniconfig-2.0.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:19.3300317Z   Using cached packaging-25.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:19.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:20.1100137Z Collecting pydantic==2.11.3 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:20.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pydantic-2.11.3-py3-none-any.whl (412 kB)
+2026-12-10T14:22:20.3300317Z   Using cached pydantic-core-2.33.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:20.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:21.1100137Z Collecting httpx==0.28.1 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:21.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/httpx-0.28.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:21.3300317Z   Using cached httpcore-1.0.8-py3-none-any.whl (94 kB)
+2026-12-10T14:22:21.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:22.1100137Z Collecting anyio==4.16.0 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:22.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/anyio-4.16.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:22.3300317Z   Using cached sniffio-1.0.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:22.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:23.1100137Z Collecting typing-extensions==4.13.2 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:23.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/typing_extensions-4.13.2-py3-none-any.whl (412 kB)
+2026-12-10T14:22:23.3300317Z   Using cached annotated-types-0.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:23.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:24.1100137Z Collecting certifi==2026.2.20 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:24.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/certifi-2026.2.20-py3-none-any.whl (412 kB)
+2026-12-10T14:22:24.3300317Z   Using cached idna-3.10-py3-none-any.whl (94 kB)
+2026-12-10T14:22:24.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:25.1100137Z Collecting urllib3==2.3.0 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:25.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/urllib3-2.3.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:25.3300317Z   Using cached charset-normalizer-3.4.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:25.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:26.1100137Z Collecting rich==14.0.0 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:26.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/rich-14.0.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:26.3300317Z   Using cached markdown-it-py-3.0.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:26.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:27.1100137Z Collecting ruff==0.11.4 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:27.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/ruff-0.11.4-py3-none-any.whl (412 kB)
+2026-12-10T14:22:27.3300317Z   Using cached mypy-1.15.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:27.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:28.1100137Z Collecting coverage==7.8.0 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:28.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/coverage-7.8.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:28.3300317Z   Using cached pytest-cov-6.1.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:28.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:29.1100137Z Collecting click==8.1.8 (from -r requirements-dev.txt (line 2))
+2026-12-10T14:22:29.2200211Z   Downloading https://files.pythonhosted.org/packages/a1/b2/click-8.1.8-py3-none-any.whl (412 kB)
+2026-12-10T14:22:29.3300317Z   Using cached python-dotenv-1.1.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:29.4400419Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:30.1100274Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:30.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pytest-9.2.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:30.3300634Z   Using cached pluggy-1.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:30.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:31.1100274Z Collecting iniconfig==2.0.1 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:31.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/iniconfig-2.0.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:31.3300634Z   Using cached packaging-25.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:31.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:32.1100274Z Collecting pydantic==2.11.3 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:32.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pydantic-2.11.3-py3-none-any.whl (412 kB)
+2026-12-10T14:22:32.3300634Z   Using cached pydantic-core-2.33.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:32.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:33.1100274Z Collecting httpx==0.28.1 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:33.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/httpx-0.28.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:33.3300634Z   Using cached httpcore-1.0.8-py3-none-any.whl (94 kB)
+2026-12-10T14:22:33.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:34.1100274Z Collecting anyio==4.16.0 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:34.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/anyio-4.16.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:34.3300634Z   Using cached sniffio-1.0.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:34.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:35.1100274Z Collecting typing-extensions==4.13.2 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:35.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/typing_extensions-4.13.2-py3-none-any.whl (412 kB)
+2026-12-10T14:22:35.3300634Z   Using cached annotated-types-0.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:35.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:36.1100274Z Collecting certifi==2026.2.20 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:36.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/certifi-2026.2.20-py3-none-any.whl (412 kB)
+2026-12-10T14:22:36.3300634Z   Using cached idna-3.10-py3-none-any.whl (94 kB)
+2026-12-10T14:22:36.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:37.1100274Z Collecting urllib3==2.3.0 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:37.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/urllib3-2.3.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:37.3300634Z   Using cached charset-normalizer-3.4.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:37.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:38.1100274Z Collecting rich==14.0.0 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:38.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/rich-14.0.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:38.3300634Z   Using cached markdown-it-py-3.0.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:38.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:39.1100274Z Collecting ruff==0.11.4 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:39.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/ruff-0.11.4-py3-none-any.whl (412 kB)
+2026-12-10T14:22:39.3300634Z   Using cached mypy-1.15.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:39.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:40.1100274Z Collecting coverage==7.8.0 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:40.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/coverage-7.8.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:40.3300634Z   Using cached pytest-cov-6.1.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:40.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:41.1100274Z Collecting click==8.1.8 (from -r requirements-dev.txt (line 3))
+2026-12-10T14:22:41.2200422Z   Downloading https://files.pythonhosted.org/packages/a1/b2/click-8.1.8-py3-none-any.whl (412 kB)
+2026-12-10T14:22:41.3300634Z   Using cached python-dotenv-1.1.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:41.4400838Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:42.1100411Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:42.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pytest-9.2.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:42.3300951Z   Using cached pluggy-1.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:42.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:43.1100411Z Collecting iniconfig==2.0.1 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:43.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/iniconfig-2.0.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:43.3300951Z   Using cached packaging-25.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:43.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:44.1100411Z Collecting pydantic==2.11.3 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:44.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pydantic-2.11.3-py3-none-any.whl (412 kB)
+2026-12-10T14:22:44.3300951Z   Using cached pydantic-core-2.33.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:44.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:45.1100411Z Collecting httpx==0.28.1 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:45.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/httpx-0.28.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:45.3300951Z   Using cached httpcore-1.0.8-py3-none-any.whl (94 kB)
+2026-12-10T14:22:45.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:46.1100411Z Collecting anyio==4.16.0 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:46.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/anyio-4.16.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:46.3300951Z   Using cached sniffio-1.0.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:46.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:47.1100411Z Collecting typing-extensions==4.13.2 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:47.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/typing_extensions-4.13.2-py3-none-any.whl (412 kB)
+2026-12-10T14:22:47.3300951Z   Using cached annotated-types-0.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:47.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:48.1100411Z Collecting certifi==2026.2.20 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:48.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/certifi-2026.2.20-py3-none-any.whl (412 kB)
+2026-12-10T14:22:48.3300951Z   Using cached idna-3.10-py3-none-any.whl (94 kB)
+2026-12-10T14:22:48.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:49.1100411Z Collecting urllib3==2.3.0 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:49.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/urllib3-2.3.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:49.3300951Z   Using cached charset-normalizer-3.4.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:49.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:50.1100411Z Collecting rich==14.0.0 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:50.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/rich-14.0.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:50.3300951Z   Using cached markdown-it-py-3.0.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:50.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:51.1100411Z Collecting ruff==0.11.4 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:51.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/ruff-0.11.4-py3-none-any.whl (412 kB)
+2026-12-10T14:22:51.3300951Z   Using cached mypy-1.15.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:51.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:52.1100411Z Collecting coverage==7.8.0 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:52.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/coverage-7.8.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:52.3300951Z   Using cached pytest-cov-6.1.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:52.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:53.1100411Z Collecting click==8.1.8 (from -r requirements-dev.txt (line 4))
+2026-12-10T14:22:53.2200633Z   Downloading https://files.pythonhosted.org/packages/a1/b2/click-8.1.8-py3-none-any.whl (412 kB)
+2026-12-10T14:22:53.3300951Z   Using cached python-dotenv-1.1.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:53.4401257Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:54.1100548Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:54.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pytest-9.2.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:54.3301268Z   Using cached pluggy-1.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:54.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:55.1100548Z Collecting iniconfig==2.0.1 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:55.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/iniconfig-2.0.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:55.3301268Z   Using cached packaging-25.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:55.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:56.1100548Z Collecting pydantic==2.11.3 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:56.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/pydantic-2.11.3-py3-none-any.whl (412 kB)
+2026-12-10T14:22:56.3301268Z   Using cached pydantic-core-2.33.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:56.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:57.1100548Z Collecting httpx==0.28.1 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:57.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/httpx-0.28.1-py3-none-any.whl (412 kB)
+2026-12-10T14:22:57.3301268Z   Using cached httpcore-1.0.8-py3-none-any.whl (94 kB)
+2026-12-10T14:22:57.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:58.1100548Z Collecting anyio==4.16.0 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:58.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/anyio-4.16.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:58.3301268Z   Using cached sniffio-1.0.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:58.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:00.1100548Z Collecting typing-extensions==4.13.2 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:00.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/typing_extensions-4.13.2-py3-none-any.whl (412 kB)
+2026-12-10T14:22:00.3301268Z   Using cached annotated-types-0.7.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:00.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:01.1100548Z Collecting certifi==2026.2.20 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:01.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/certifi-2026.2.20-py3-none-any.whl (412 kB)
+2026-12-10T14:22:01.3301268Z   Using cached idna-3.10-py3-none-any.whl (94 kB)
+2026-12-10T14:22:01.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:02.1100548Z Collecting urllib3==2.3.0 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:02.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/urllib3-2.3.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:02.3301268Z   Using cached charset-normalizer-3.4.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:02.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:03.1100548Z Collecting rich==14.0.0 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:03.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/rich-14.0.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:03.3301268Z   Using cached markdown-it-py-3.0.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:03.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:04.1100548Z Collecting ruff==0.11.4 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:04.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/ruff-0.11.4-py3-none-any.whl (412 kB)
+2026-12-10T14:22:04.3301268Z   Using cached mypy-1.15.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:04.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:05.1100548Z Collecting coverage==7.8.0 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:05.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/coverage-7.8.0-py3-none-any.whl (412 kB)
+2026-12-10T14:22:05.3301268Z   Using cached pytest-cov-6.1.1-py3-none-any.whl (94 kB)
+2026-12-10T14:22:05.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:06.1100548Z Collecting click==8.1.8 (from -r requirements-dev.txt (line 5))
+2026-12-10T14:22:06.2200844Z   Downloading https://files.pythonhosted.org/packages/a1/b2/click-8.1.8-py3-none-any.whl (412 kB)
+2026-12-10T14:22:06.3301268Z   Using cached python-dotenv-1.1.0-py3-none-any.whl (94 kB)
+2026-12-10T14:22:06.4401676Z   Preparing metadata (pyproject.toml): finished with status 'done' (elapsed 0.04s)
+2026-12-10T14:22:42.1048291Z Installing collected packages: pytest, iniconfig, pydantic, httpx, anyio, typing-extensions, certifi, urllib3, rich, ruff, coverage, click
+2026-12-10T14:22:44.1048291Z [32mSuccessfully installed pytest-9.2.0 iniconfig-2.0.1 pydantic-2.11.3 httpx-0.28.1 anyio-4.16.0 typing-extensions-4.13.2 certifi-2026.2.20 urllib3-2.3.0 rich-14.0.0 ruff-0.11.4 coverage-7.8.0 click-8.1.8[0m
+2026-12-10T14:22:44.1048291Z [notice] A new release of pip is available: 24.3.1 -> 25.0.1
+2026-12-10T14:22:44.1048291Z ##[endgroup]
+2026-12-10T14:22:45.1048291Z ##[group]Run pytest unit test suite
+2026-12-10T14:22:45.1048291Z [36;1mpython -m pytest --tb=short tests[0m
+2026-12-10T14:22:46.1048291Z [1m============================= test session starts ==============================[0m
+2026-12-10T14:22:46.1048291Z platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+2026-12-10T14:22:46.1048291Z rootdir: /github/workspace/tests
+2026-12-10T14:22:46.1048291Z configfile: ../../../../../../../../../dev/null
+2026-12-10T14:22:46.1048291Z plugins: anyio-4.16.0
+2026-12-10T14:22:46.1048291Z collected 5 items
+2026-12-10T14:22:46.1048291Z 
+2026-12-10T14:22:46.1048291Z /github/workspace/tests/test_http_retry.py [31mF[0m[31mF[0m[31mF[0m[31mF[0m[32m.[0m[31m                                           [100%][0m
+2026-12-10T14:22:46.1048291Z 
+2026-12-10T14:22:46.1048291Z =================================== FAILURES ===================================
+2026-12-10T14:22:46.1048291Z [31m[1m__________________ test_first_try_success_reports_attempt_one __________________[0m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/tests/test_http_retry.py[0m:16: in test_first_try_success_reports_attempt_one
+2026-12-10T14:22:46.1048291Z     [0m[94massert[39;49;00m attempts == [94m1[39;49;00m[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31mE   assert 0 == 1[0m
+2026-12-10T14:22:46.1048291Z [31m[1m_______________ test_retries_exact_one_initial_plus_max_retries ________________[0m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/tests/test_http_retry.py[0m:29: in test_retries_exact_one_initial_plus_max_retries
+2026-12-10T14:22:46.1048291Z     [0mvalue, attempts = execute_with_retry(flaky, max_retries=[94m3[39;49;00m, timeout_seconds=[94m2.0[39;49;00m)[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/src/http_retry.py[0m:51: in execute_with_retry
+2026-12-10T14:22:46.1048291Z     [0m[94mraise[39;49;00m last_error[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/src/http_retry.py[0m:44: in execute_with_retry
+2026-12-10T14:22:46.1048291Z     [0m[94mreturn[39;49;00m operation(), attempt[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z            ^^^^^^^^^^^[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/tests/test_http_retry.py[0m:26: in flaky
+2026-12-10T14:22:46.1048291Z     [0m[94mraise[39;49;00m [96mConnectionError[39;49;00m([33m"[39;49;00m[33mtransient failure[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31mE   ConnectionError: transient failure[0m
+2026-12-10T14:22:46.1048291Z [31m[1m__________________ test_zero_max_retries_still_executes_once ___________________[0m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/tests/test_http_retry.py[0m:36: in test_zero_max_retries_still_executes_once
+2026-12-10T14:22:46.1048291Z     [0mvalue, attempts = execute_with_retry([94mlambda[39;49;00m: [94m42[39;49;00m, max_retries=[94m0[39;49;00m, timeout_seconds=[94m1.0[39;49;00m)[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/src/http_retry.py[0m:52: in execute_with_retry
+2026-12-10T14:22:46.1048291Z     [0m[94mraise[39;49;00m [96mRuntimeError[39;49;00m([33m"[39;49;00m[33moperation failed without exception[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31mE   RuntimeError: operation failed without exception[0m
+2026-12-10T14:22:46.1048291Z [31m[1m___________ test_rejects_non_positive_timeout_without_zero_division ____________[0m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/tests/test_http_retry.py[0m:43: in test_rejects_non_positive_timeout_without_zero_division
+2026-12-10T14:22:46.1048291Z     [0mexecute_with_retry([94mlambda[39;49;00m: [33m"[39;49;00m[33mx[39;49;00m[33m"[39;49;00m, max_retries=[94m1[39;49;00m, timeout_seconds=[94m0.0[39;49;00m)[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31m/github/workspace/src/http_retry.py[0m:32: in execute_with_retry
+2026-12-10T14:22:46.1048291Z     [0mbudget_ratio = (max_retries + [94m1[39;49;00m) / timeout_seconds[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[90m[39;49;00m
+2026-12-10T14:22:46.1048291Z [1m[31mE   ZeroDivisionError: float division by zero[0m
+2026-12-10T14:22:46.1048291Z [36m[1m=========================== short test summary info ============================[0m
+2026-12-10T14:22:46.1048291Z [31mFAILED[0m /github/workspace/tests/test_http_retry.py::[1mtest_first_try_success_reports_attempt_one[0m - assert 0 == 1
+2026-12-10T14:22:46.1048291Z [31mFAILED[0m /github/workspace/tests/test_http_retry.py::[1mtest_retries_exact_one_initial_plus_max_retries[0m - ConnectionError: transient failure
+2026-12-10T14:22:46.1048291Z [31mFAILED[0m /github/workspace/tests/test_http_retry.py::[1mtest_zero_max_retries_still_executes_once[0m - RuntimeError: operation failed without exception
+2026-12-10T14:22:46.1048291Z [31mFAILED[0m /github/workspace/tests/test_http_retry.py::[1mtest_rejects_non_positive_timeout_without_zero_division[0m - ZeroDivisionError: float division by zero
+2026-12-10T14:22:46.1048291Z [31m========================= [31m[1m4 failed[0m, [32m1 passed[0m[31m in 0.12s[0m[31m ==========================[0m
+2026-12-10T14:22:47.1048291Z [31;1m##[error]Process completed with exit code 1.[0m
+2026-12-10T14:22:47.1048291Z ##[endgroup]

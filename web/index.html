@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TracePatch CI — Multi-step CI build-failure diagnosis and minimal patch verification workbench instrumented with Sentry Agent Tracing (gen_ai.* spans).">
+  <title>TracePatch CI — Sentry Agent Tracing Observability Workbench</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='1.5' y='1.5' width='25' height='25' rx='6' fill='%2311161d' stroke='%233b4758' stroke-width='1.5'/%3E%3Crect x='6' y='7' width='16' height='3' rx='1.2' fill='%233898e0'/%3E%3Crect x='8.5' y='12.5' width='6.5' height='3' rx='1.2' fill='%2325c48c'/%3E%3Crect x='15.5' y='18' width='6.5' height='3' rx='1.2' fill='%231dc5e6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-workbench" id="skip-link" class="skip-link" data-i18n="skipToMain">Skip to diagnostic workbench</a>
+
+  <header id="command-bar" class="command-bar">
+    <div class="command-bar-inner">
+      <div class="command-top-row">
+        <div class="brand-cluster">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="1.5" class="mark-frame"/>
+              <rect x="6" y="7" width="16" height="3" rx="1.2" class="mark-span-root"/>
+              <rect x="8.5" y="12.5" width="6.5" height="3" rx="1.2" class="mark-span-tool"/>
+              <rect x="15.5" y="18" width="6.5" height="3" rx="1.2" class="mark-span-chat"/>
+              <path d="M7.2 10V19.5H14.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" class="mark-tree"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1 id="app-title">TracePatch CI</h1>
+            <p id="brand-subtitle" class="brand-subtitle" data-i18n="brandSubtitle">Sentry Agent Tracing Observability Workbench</p>
+          </div>
+        </div>
+
+        <div class="command-controls">
+          <div class="session-pill" title="Active Sentry gen_ai.conversation.id">
+            <span class="session-key" data-i18n="sessionLabel">gen_ai.conversation.id</span>
+            <code id="conversation-id-value" class="session-id">conv-triage-01</code>
+            <button id="btn-copy-session" type="button" class="icon-btn" aria-label="Copy conversation ID" data-i18n-title="copySessionTitle">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M11 3.5V2.8A1.3 1.3 0 0 0 9.7 1.5H2.8A1.3 1.3 0 0 0 1.5 2.8V9.7A1.3 1.3 0 0 0 2.8 11H3.5" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </button>
+            <button id="btn-new-session" type="button" class="btn btn-xs btn-ghost" data-i18n="newSession">New Session</button>
+          </div>
+
+          <div class="utility-actions">
+            <button id="btn-theme" type="button" class="btn btn-sm btn-ghost" aria-pressed="false" data-i18n-title="themeToggleTitle">
+              <span id="theme-label" data-i18n="themeLight">Light</span>
+            </button>
+            <button id="btn-lang" type="button" class="btn btn-sm btn-ghost" data-i18n="langToggleLabel" data-i18n-title="langToggleTitle">中文</button>
+            <div class="settings-anchor">
+              <button id="btn-settings" type="button" class="btn btn-sm btn-secondary" aria-expanded="false" aria-controls="settings-popover" data-i18n="settingsBtn">Settings</button>
+              <div id="settings-popover" class="settings-popover" role="dialog" aria-labelledby="settings-heading" hidden>
+                <div class="settings-header">
+                  <h2 id="settings-heading" class="settings-title" data-i18n="settingsTitle">Workbench &amp; Engine Settings</h2>
+                  <button id="btn-close-settings" type="button" class="icon-btn" aria-label="Close settings">✕</button>
+                </div>
+                <div class="settings-field">
+                  <label for="input-judge-passcode" data-i18n="passcodeLabel">Judge Passcode (X-Judge-Passcode)</label>
+                  <input id="input-judge-passcode" type="password" autocomplete="off" data-i18n-placeholder="passcodePlaceholder" placeholder="Optional access token for live demo endpoints">
+                  <p class="field-hint" data-i18n="passcodeHint">Sent only as the X-Judge-Passcode header on live API requests.</p>
+                </div>
+                <div class="settings-field">
+                  <label for="input-custom-ci-log" data-i18n="customLogLabel">Custom CI Log Override (Live Engine Only)</label>
+                  <textarea id="input-custom-ci-log" rows="5" data-i18n-placeholder="customLogPlaceholder" placeholder="Paste raw pytest / GitHub Actions failure output to diagnose an arbitrary log…"></textarea>
+                  <p id="custom-log-static-note" class="field-hint" data-i18n="customLogStaticNote">Static Replay mode replays captured fixtures. Connect the FastAPI engine to evaluate custom CI logs.</p>
+                </div>
+                <div class="settings-footer">
+                  <button id="btn-clear-custom-log" type="button" class="btn btn-sm btn-ghost" data-i18n="clearCustomLog">Clear Log</button>
+                  <button id="btn-apply-settings" type="button" class="btn btn-sm btn-primary" data-i18n="applySettings">Done</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="command-status-bar">
+        <div id="connection-badge" class="status-pill status-checking" role="status" aria-live="polite">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span id="connection-mode-text" data-i18n="modeChecking">Probing backend engine…</span>
+          <span id="sdk-version-chip" class="mono-chip">sentry-sdk 3.1.0</span>
+          <span id="sentry-cloud-chip" class="mono-chip muted-chip">Local Capture</span>
+          <span id="llm-model-chip" class="mono-chip muted-chip">deepseek-chat</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workbench" class="workbench-shell">
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite" hidden></div>
+
+    <!-- Scenario & Execution Control Strip -->
+    <section id="control-strip" class="panel control-strip" aria-labelledby="fixtures-heading">
+      <div class="panel-header-row">
+        <div class="panel-title-group">
+          <h2 id="fixtures-heading" class="panel-heading" data-i18n="fixturesSectionTitle">CI Failure Repository Fixtures</h2>
+          <button id="btn-preview-raw-log" type="button" class="btn btn-xs btn-ghost" aria-expanded="false" aria-controls="raw-log-drawer" data-i18n="previewRawLog">Inspect Raw CI Log Preview</button>
+        </div>
+        <div class="execution-actions">
+          <button id="btn-run-compare" type="button" class="btn btn-primary" data-i18n="runCompareBtn">Run A/B Trace Comparison (v1 vs v2)</button>
+          <button id="btn-run-v1" type="button" class="btn btn-secondary" data-i18n="runV1Btn">Run v1 Baseline</button>
+          <button id="btn-run-v2" type="button" class="btn btn-secondary" data-i18n="runV2Btn">Run v2 Remediated</button>
+        </div>
+      </div>
+
+      <div id="fixture-grid" class="fixture-grid" role="tablist" aria-label="CI failure repository fixtures">
+        <!-- Populated dynamically by app.js -->
+      </div>
+
+      <div id="raw-log-drawer" class="raw-log-drawer" hidden>
+        <div class="raw-log-drawer-header">
+          <span id="raw-log-caption" class="raw-log-caption" data-i18n="rawLogPreviewCaption">Truncated preview of raw CI output before TracePatch noise digestion</span>
+          <span id="raw-log-size-pill" class="mono-chip">32.8 KB</span>
+        </div>
+        <pre id="raw-log-preview-pre" class="code-block raw-log-pre"></pre>
+      </div>
+
+      <div id="execution-bar" class="execution-bar" role="status" aria-live="polite" hidden>
+        <span class="exec-progress-dot" aria-hidden="true"></span>
+        <span id="execution-bar-text" data-i18n="runningStatus">Executing instrumented agent pipeline &amp; sandbox pytest…</span>
+      </div>
+    </section>
+
+    <!-- Executive Telemetry Delta Strip -->
+    <section id="telemetry-strip" class="telemetry-grid" aria-labelledby="telemetry-heading">
+      <h2 id="telemetry-heading" class="sr-only" data-i18n="telemetryTitle">Executive Telemetry Delta</h2>
+
+      <article id="kpi-tokens" class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpiInputTokenTitle">Input Token Reduction</span>
+          <span class="bonus-tag bonus-amber" data-i18n="bonusTokensTag">Bonus: Spotting Wasted Tokens</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-token-delta" class="kpi-value value-emerald">-83.5%</span>
+          <span id="kpi-cost-delta" class="kpi-submetric"></span>
+        </div>
+        <div class="token-bar-compare" aria-hidden="true">
+          <div class="token-bar-track">
+            <span id="bar-v1-tokens" class="token-bar-fill fill-amber" style="width: 100%"></span>
+          </div>
+          <div class="token-bar-track">
+            <span id="bar-v2-tokens" class="token-bar-fill fill-cyan" style="width: 17%"></span>
+          </div>
+        </div>
+        <p id="kpi-token-detail" class="kpi-detail">v1: 11,420 tok vs v2: 1,890 tok</p>
+      </article>
+
+      <article id="kpi-broken-tools" class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpiBrokenToolsTitle">Broken Tool Calls Eliminated</span>
+          <span class="bonus-tag bonus-crimson" data-i18n="bonusBrokenToolsTag">Bonus: Broken Tool Calls</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-broken-delta" class="kpi-value value-emerald">1 → 0</span>
+          <span id="kpi-broken-exception" class="mono-chip chip-crimson">ToolPathResolutionError</span>
+        </div>
+        <p id="kpi-broken-detail" class="kpi-detail" data-i18n="kpiBrokenToolsClean">0 broken tools · workspace path normalized</p>
+      </article>
+
+      <article id="kpi-latency" class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpiLatencyTitle">End-to-End Latency &amp; Spans</span>
+          <span class="mono-chip muted-chip">gen_ai.*</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-latency-delta" class="kpi-value value-cyan">-2,190 ms</span>
+          <span id="kpi-latency-pct" class="kpi-submetric">64% faster</span>
+        </div>
+        <p id="kpi-latency-detail" class="kpi-detail">v1: 3,420 ms (3 LLM · 8 spans) vs v2: 1,230 ms (1 LLM · 5 spans)</p>
+      </article>
+
+      <article id="kpi-sandbox" class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" data-i18n="kpiSandboxTitle">Sandbox Verification</span>
+          <span class="mono-chip muted-chip">pytest</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-sandbox-status" class="kpi-value value-emerald">PASSED · exit 0</span>
+          <span id="kpi-prepatch-badge" class="mono-chip chip-emerald" data-i18n="sandboxPrePatchConfirmed">Pre-patch pytest FAIL confirmed</span>
+        </div>
+        <p id="kpi-sandbox-detail" class="kpi-detail" data-i18n="sandboxBothVerified">Both v1 &amp; v2 verified in isolated sandbox</p>
+      </article>
+    </section>
+
+    <!-- Multi-Turn Conversation Continuity Bar -->
+    <section id="conversation-strip" class="panel conversation-strip" aria-labelledby="conversation-heading">
+      <div class="conversation-top-row">
+        <div class="conversation-left">
+          <div class="panel-title-group">
+            <h2 id="conversation-heading" class="panel-heading" data-i18n="conversationBarTitle">Multi-Turn Session Continuity</h2>
+            <span class="bonus-tag bonus-cyan" data-i18n="bonusConversationsTag">Bonus: Conversations</span>
+          </div>
+          <div id="turn-tabs" class="segmented-tabs" role="tablist" aria-label="Conversation turn history">
+            <button id="btn-turn-1" type="button" class="seg-tab active" role="tab" aria-selected="true" data-turn="turn_1" data-i18n="turn1Label">Turn 1: Initial CI Triage</button>
+            <button id="btn-turn-2" type="button" class="seg-tab" role="tab" aria-selected="false" data-turn="turn_2" data-i18n="turn2Label" hidden>Turn 2: Follow-Up Refinement</button>
+          </div>
+        </div>
+        <div id="cumulative-banner" class="cumulative-banner" hidden>
+          <span class="cumulative-label" data-i18n="cumulativeTitle">Cumulative Session Input Tokens (Turns 1 + 2)</span>
+          <span id="cumulative-numbers" class="cumulative-numbers"></span>
+        </div>
+      </div>
+
+      <form id="followup-form" class="followup-form">
+        <label for="followup-input" class="followup-label" data-i18n="followupLabel">Follow-Up Prompt (Same gen_ai.conversation.id)</label>
+        <div class="followup-input-row">
+          <input id="followup-input" type="text" data-i18n-placeholder="followupPlaceholder" placeholder="Ask the agent to refine the patch while preserving session context…">
+          <button id="btn-send-followup" type="submit" class="btn btn-primary" data-i18n="sendFollowupBtn">Send Follow-Up Turn</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Interactive Dual Span Waterfall & Attribute Inspector -->
+    <section id="trace-workbench" class="panel trace-workbench" aria-labelledby="waterfall-heading">
+      <div class="workbench-toolbar">
+        <div class="toolbar-left">
+          <h2 id="waterfall-heading" class="panel-heading" data-i18n="waterfallTitle">Sentry gen_ai.* Span Waterfall</h2>
+          <div id="view-mode-tabs" class="segmented-tabs" role="tablist" aria-label="Trace waterfall view mode">
+            <button id="tab-view-split" type="button" class="seg-tab active" role="tab" aria-selected="true" data-view="split" data-i18n="viewSplit">Split View (v1 vs v2)</button>
+            <button id="tab-view-v1" type="button" class="seg-tab" role="tab" aria-selected="false" data-view="v1" data-i18n="viewV1">v1 Baseline</button>
+            <button id="tab-view-v2" type="button" class="seg-tab" role="tab" aria-selected="false" data-view="v2" data-i18n="viewV2">v2 Remediated</button>
+          </div>
+        </div>
+        <div class="op-legend" aria-label="Span operation color legend">
+          <span class="legend-item"><i class="swatch swatch-invoke" aria-hidden="true"></i><span data-i18n="legendInvoke">gen_ai.invoke_agent</span></span>
+          <span class="legend-item"><i class="swatch swatch-tool" aria-hidden="true"></i><span data-i18n="legendTool">gen_ai.execute_tool</span></span>
+          <span class="legend-item"><i class="swatch swatch-chat" aria-hidden="true"></i><span data-i18n="legendChat">gen_ai.chat</span></span>
+          <span class="legend-item"><i class="swatch swatch-err" aria-hidden="true"></i><span data-i18n="legendError">Error Span</span></span>
+          <span class="legend-item"><i class="swatch swatch-bloat" aria-hidden="true"></i><span data-i18n="legendBloat">Token Waste (&gt;4k in)</span></span>
+        </div>
+      </div>
+
+      <div class="trace-workbench-body">
+        <div id="waterfall-container" class="waterfall-container">
+          <!-- Dynamically populated waterfall tracks -->
+        </div>
+
+        <aside id="span-inspector" class="span-inspector" aria-labelledby="inspector-heading">
+          <div class="inspector-header">
+            <h3 id="inspector-heading" class="inspector-heading" data-i18n="inspectorTitle">Span Attributes &amp; Sentry Issue Inspector</h3>
+            <span id="inspector-variant-pill" class="mono-chip muted-chip"></span>
+          </div>
+          <div id="inspector-body" class="inspector-body">
+            <p class="inspector-empty" data-i18n="inspectorEmpty">Select any span row in the waterfall to inspect Sentry trace metadata, scrubbed gen_ai.* payloads, and captured tool exceptions.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Root-Cause Diagnosis, Colorized Unified Diff & Sandbox Proof -->
+    <section id="patch-sandbox-section" class="panel patch-sandbox-section" aria-labelledby="patch-heading">
+      <div class="panel-header-row">
+        <h2 id="patch-heading" class="panel-heading" data-i18n="patchSectionTitle">Root-Cause Diagnosis, Minimal Patch &amp; Sandbox Proof</h2>
+        <div id="patch-variant-tabs" class="segmented-tabs" role="tablist" aria-label="Patch output variant">
+          <button id="tab-patch-v2" type="button" class="seg-tab active" role="tab" aria-selected="true" data-variant="v2" data-i18n="diffTabV2">v2 Remediated Patch &amp; Proof</button>
+          <button id="tab-patch-v1" type="button" class="seg-tab" role="tab" aria-selected="false" data-variant="v1" data-i18n="diffTabV1">v1 Baseline Patch &amp; Proof</button>
+        </div>
+      </div>
+
+      <div class="root-cause-banner">
+        <span class="root-cause-label" data-i18n="rootCauseHeading">Root-Cause Diagnosis</span>
+        <p id="root-cause-text" class="root-cause-text"></p>
+      </div>
+
+      <div class="patch-sandbox-grid">
+        <div class="diff-pane">
+          <div class="subpane-header">
+            <h3 class="subpane-heading" data-i18n="diffHeading">Unified Diff</h3>
+            <button id="btn-copy-patch" type="button" class="btn btn-xs btn-secondary" data-i18n="copyPatchBtn">Copy Patch</button>
+          </div>
+          <pre id="patch-diff-view" class="code-block diff-view" tabindex="0" aria-label="Colorized unified diff"></pre>
+        </div>
+
+        <div class="sandbox-pane">
+          <div class="subpane-header">
+            <h3 class="subpane-heading" data-i18n="sandboxHeading">verify_patch_sandbox Output</h3>
+            <div class="sandbox-pills">
+              <span id="sandbox-prepatch-pill" class="mono-chip"></span>
+              <span id="sandbox-postpatch-pill" class="mono-chip"></span>
+            </div>
+          </div>
+          <div class="sandbox-cmd-bar">
+            <span class="prompt-glyph" aria-hidden="true">$</span>
+            <code id="sandbox-command"></code>
+          </div>
+          <pre id="sandbox-stdout" class="code-block sandbox-stdout" tabindex="0" aria-label="Sandbox pytest output"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

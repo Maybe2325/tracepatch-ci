@@ -1,0 +1,12 @@
+{
+  "id": "py_retry_timeout_leak",
+  "title": "Retry Attempts Off-By-One & Zero Timeout Division",
+  "title_zh": "重试次数少一次及零/负超时除零崩溃",
+  "category": "Resilience & Timing",
+  "summary": "execute_with_retry() executes only max_retries attempts instead of 1 + max_retries, reports 0-indexed attempt counts, and crashes with ZeroDivisionError when timeout_seconds is 0.",
+  "summary_zh": "execute_with_retry() 少执行一次初始请求且返回从 0 计数的尝试次数，在 timeout_seconds 为 0 时触发 ZeroDivisionError 且未拒绝负超时。",
+  "target_file": "src/http_retry.py",
+  "failing_test": "tests/test_http_retry.py",
+  "suggested_followup": "Add an upper max backoff cap inside compute_backoff() without altering the compute_backoff(attempt, base_delay=0.5, jitter=0.0) signature.",
+  "suggested_followup_zh": "在不改变 compute_backoff(attempt, base_delay=0.5, jitter=0.0) 函数签名的前提下，增加最大退避时长上限保护。"
+}

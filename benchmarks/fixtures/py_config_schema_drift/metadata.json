@@ -1,0 +1,12 @@
+{
+  "id": "py_config_schema_drift",
+  "title": "Boolean Env Coercion & Port Validation Drift",
+  "title_zh": "环境变量布尔解析与端口强类型校验缺陷",
+  "category": "Config & Schema Validation",
+  "summary": "parse_service_config() evaluates bool('false') as True and fails to coerce/validate APP_PORT into an integer in 1..65535.",
+  "summary_zh": "parse_service_config() 直接调用 bool('false') 导致布尔环境变量恒为真，且未对 APP_PORT 进行整数转换与 1..65535 范围校验。",
+  "target_file": "src/config_loader.py",
+  "failing_test": "tests/test_config_loader.py",
+  "suggested_followup": "Also normalize surrounding whitespace and casing on APP_ENV/APP_DEBUG and trim ALLOWED_HOSTS entries, while strictly preserving ValueError on invalid APP_PORT strings.",
+  "suggested_followup_zh": "补充对 APP_ENV/APP_DEBUG 的首尾空白及大小写归一化并清洗 ALLOWED_HOSTS 列表，同时严格保持非法 APP_PORT 抛出 ValueError。"
+}

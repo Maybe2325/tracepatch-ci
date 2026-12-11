@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Secrets and local environment overrides (NEVER commit live keys or DSNs)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Test & coverage caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime artifacts & OS files
+artifacts/live_runs/*.secret*
+.DS_Store
+Thumbs.db
